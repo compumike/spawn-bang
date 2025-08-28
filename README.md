@@ -4,7 +4,7 @@ In [Crystal](https://crystal-lang.org/), an unhandled exception in the main `Fib
 
 In general, you can always replace `spawn` with `spawn!`. You are still free to (and encouraged to) implement your own exception handling within `spawn!`, especially for exceptions you know are likely to happen and you'd like to ignore or handle without killing the process. Using `spawn!` simply changes the default behavior for unhandled exceptions.
 
-**spawn-bang** is currently used in production on [Heii On-Call](https://heiioncall.com/).
+**spawn-bang** is currently used in production on [HeyOnCall](https://heyoncall.com/) ([website monitoring](https://heyoncall.com/website-monitoring) and on-call alerting).
 
 ## How it works
 
