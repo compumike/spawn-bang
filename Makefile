@@ -10,4 +10,7 @@ spec:
 spec-current:
 	crystal spec --verbose
 
-.PHONY: spec spec-current
+format:
+	crystal tool format src/ spec/
+
+.PHONY: spec spec-current format
