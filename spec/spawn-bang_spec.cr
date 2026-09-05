@@ -226,6 +226,14 @@ configs = [
     block_global_variable_reuse_expectation: BlockGlobalVariableReuseExpectation::ConcurrentValues,
     captured_args_ordering_expectation: CapturedArgsOrderingExpectation::AnyOrder
   ),
+  EvalConfig.new(
+    name: "-Dwithout_mt",
+    env: nil,
+    args: ["-Dwithout_mt"],
+    setup_code: "",
+    block_global_variable_reuse_expectation: BlockGlobalVariableReuseExpectation::FinalValue,
+    captured_args_ordering_expectation: CapturedArgsOrderingExpectation::Ordered
+  ),
 ]
 
 {% if compare_versions(Crystal::VERSION, "1.21.0") >= 0 %}
