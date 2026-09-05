@@ -4,11 +4,14 @@ def spawn!(*args, **opts, &block)
     begin
       block.call
     rescue ex
-      STDERR.print "Unhandled exception in spawn!: "
-      ex.inspect_with_backtrace(STDERR)
-      STDERR.print "spawn!: Fatal. Dying..."
-      STDERR.flush
-      exit(1)
+      begin
+        STDERR.print "Unhandled exception in spawn!: "
+        ex.inspect_with_backtrace(STDERR)
+        STDERR.print "spawn!: Fatal. Dying...\n"
+        STDERR.flush
+      ensure
+        exit(1)
+      end
     end
   end
 end
