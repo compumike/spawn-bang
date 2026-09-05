@@ -34,7 +34,7 @@ macro spawn!(call, *, name = nil, same_thread = false, &block)
         {% end %}
       {% end %}
       ) {
-      spawn!(name: {{name}}, same_thread: {{same_thread}}) do
+      spawn!(name: {{name}}{% if same_thread %}, same_thread: {{same_thread}}{% end %}) do
         {% if call.receiver %}{{ call.receiver }}.{% end %}{{call.name}}(
           {% for arg, i in call.args %}
             {% if arg.is_a?(Splat) %}*{% end %}__arg{{i}},
