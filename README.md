@@ -25,11 +25,14 @@ spawn do
   begin
     # YOUR CODE GOES HERE
   rescue ex
-    STDERR.print "Unhandled exception in spawn!: "
-    ex.inspect_with_backtrace(STDERR)
-    STDERR.print "spawn!: Fatal. Dying..."
-    STDERR.flush
-    exit(1)
+    begin
+      STDERR.print "Unhandled exception in spawn!: "
+      ex.inspect_with_backtrace(STDERR)
+      STDERR.print "spawn!: Fatal. Dying...\n"
+      STDERR.flush
+    ensure
+      exit(1)
+    end
   end
 end
 ```
